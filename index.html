@@ -1,171 +1,681 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Click&Done freelancerJay| Freelancer Jay</title>
+<title>Freelancer Jay | Digital Solutions & Business Growth</title>
 
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Freelancer Jay provides professional website development, business email setup, Meta Ads management, QR code integration and digital business solutions.">
+
+<meta name="theme-color" content="#080d19">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: #fff;
+    line-height: 1.7;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #0d1525;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 8%;
+    background: radial-gradient(circle at top, #17345c, #080d19 70%);
+}
+
+.hero-label {
+    color: #38bdf8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    line-height: 1.2;
+    max-width: 900px;
+    margin: 22px 0;
+}
+
+.hero p {
+    color: #cbd5e1;
+    max-width: 680px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 7px;
+    border: 1px solid #0284c7;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0369a1;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: #38bdf8;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 42px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #111c30;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #263751;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+}
+
+.icon {
+    font-size: 38px;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin: 14px 0;
+}
+
+.card p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.about {
+    background: #101a2c;
+    text-align: center;
+}
+
+.about p {
+    max-width: 780px;
+    margin: auto;
+    color: #cbd5e1;
+}
+
+.portfolio {
+    background: #080d19;
+}
+
+.project {
+    background: #111c30;
+    border: 1px solid #263751;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.project h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.packages {
+    background: #101a2c;
+}
+
+.package {
+    text-align: center;
+}
+
+.package h3 {
+    font-size: 22px;
+}
+
+.package ul {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.package li {
+    padding: 7px;
+    color: #cbd5e1;
+}
+
+.currency {
+    color: #38bdf8;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #cbd5e1;
+    margin: 12px 0;
+}
+
+.contact-box {
+    max-width: 600px;
+    margin: 35px auto 0;
+    text-align: left;
+    background: #111c30;
+    border: 1px solid #263751;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-box label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.contact-box input,
+.contact-box select,
+.contact-box textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #080d19;
+    color: white;
+    font-size: 15px;
+}
+
+.contact-box textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-box button {
+    width: 100%;
+    margin: 20px 0 0;
+}
+
+footer {
+    background: #050914;
+    text-align: center;
+    padding: 35px 10px;
+    color: #94a3b8;
+}
+
+footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.whatsapp-float {
+    position: fixed;
+    width: 62px;
+    height: 62px;
+    right: 22px;
+    bottom: 25px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 32px;
+    z-index: 9999;
+    box-shadow: 0 4px 18px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background: #128C7E;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+
 </head>
 
 <body>
 
 <header>
-<h1>Click&Done freelancerjay </h1>
+    <div class="logo">FREELANCER JAY.</div>
 
-<p>
-Virtual Assistant | Meta Ads Specialist | Lead Generation | WordPress | Customer Support
-</p>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+
 </header>
 
-<section>
+<section class="hero" id="home">
 
-<div class="card">
+<div class="hero-label">YOUR DIGITAL BUSINESS PARTNER</div>
 
-<h2>About Me</h2>
-
-<p>
-Hello! I'm Click&Done freelancerjay, a reliable Virtual Assistant and Digital Marketing professional from Nigeria. I help businesses with lead generation, Meta Ads, customer support, WordPress website management, business email setup, DNS configuration, internet research and administrative support.
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h2>My Services</h2>
-
-<ul>
-<li>Virtual Assistant</li>
-<li>Meta Facebook & Instagram Ads</li>
-<li>Lead Generation</li>
-<li>Customer Support</li>
-<li>WordPress Website Management</li>
-<li>Zoho Business Email Setup</li>
-<li>Domain & DNS Configuration</li>
-<li>Internet Research</li>
-<li>Data Entry</li>
-<li>Email Management</li>
-</ul>
-
-</div>
-
-
-<div class="card product-card">
-
-<h2>Digital Products</h2>
-
-<img 
-class="product-cover" 
-src="meta-ads-cover.png" 
-alt="Meta Ads Made Simple - Beginner's Guide">
-<h3 class="product-title">
-Meta Ads Starter Kit
-</h3>
+<h1>Build Your Business. Grow Your Digital Presence.</h1>
 
 <p>
-<strong>A Complete Beginner's Guide to Facebook & Instagram Advertising</strong>
-</p>
-  
-<div class="learn-box">
-
-<h4>What You'll Learn</h4>
-
-<ul>
-<li>How Meta Ads campaigns work</li>
-<li>How to choose the right campaign objective</li>
-<li>How to find and target the right audience</li>
-<li>How to create effective ad campaigns</li>
-<li>How to plan and manage your advertising budget</li>
-<li>How to understand and improve campaign performance</li>
-</ul>
-
-</div>
-  
-  <div class="audience-box">
-
-<h4>Who Is This Guide For?</h4>
-
-<ul>
-<li>Beginners who want to learn Meta Ads from scratch</li>
-<li>Small business owners who want to advertise online</li>
-<li>Freelancers and virtual assistants offering Meta Ads services</li>
-<li>Content creators and entrepreneurs promoting their brand</li>
-<li>Anyone who wants a simple step-by-step advertising guide</li>
-</ul>
-
-</div>
-<p>
-Learn the fundamentals of Meta Ads, understand campaign objectives, reach the right audience, create effective advertisements, manage your budget and analyze campaign performance.
+    Professional websites, custom-domain business emails,
+    strategic Meta advertising and digital business solutions
+    designed to help your brand stand out.
 </p>
 
-<ul>
-<li>30-page beginner-friendly guide</li>
-<li>Step-by-step Meta Ads guidance</li>
-<li>Audience targeting strategies</li>
-<li>Campaign planning guidance</li>
-<li>Ad copy and creative tips</li>
-<li>Performance and optimization guidance</li>
-<li>Practical worksheets and templates</li>
-</ul>
+<div>
+    <a href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20want%20to%20discuss%20a%20project."
+       class="btn">Hire Freelancer Jay</a>
 
-<p class="price">$19</p>
-
-<a 
-class="product-button"
-href="https://adeyemialao.gumroad.com/l/wnateg"
-target="_blank"
-rel="noopener noreferrer">
-Get the Meta Ads Starter Kit
-</a>
-
+    <a href="#services" class="btn btn-outline">Explore Services</a>
 </div>
 
+</section>
 
-<div class="card">
+<section id="services">
 
-<h2>Contact</h2>
+<h2 class="section-title">My Services</h2>
 
-<p>
-<strong>Email:</strong><br>
-contact@freelancerjay.store
+<p class="section-subtitle">
+    Digital solutions designed for businesses, entrepreneurs,
+    startups and growing brands.
 </p>
 
-<p>
-<strong>LinkedIn:</strong><br>
-<a href="https://www.linkedin.com/in/adeyemi-alao-4082a841" target="_blank">
-View my LinkedIn profile
-</a>
-</p>
+<div class="services">
 
-</div>
+    <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Website Development</h3>
+        <p>
+            Modern, responsive and professional websites
+            for businesses, personal brands, portfolios
+            and online businesses.
+        </p>
+    </div>
 
+    <div class="card">
+        <div class="icon">📧</div>
+        <h3>Custom Business Email</h3>
+        <p>
+            Professional domain-based email addresses
+            such as info@yourbusiness.com to establish
+            business credibility.
+        </p>
+    </div>
 
-<div class="card">
+    <div class="card">
+        <div class="icon">📈</div>
+        <h3>Meta Ads Management</h3>
+        <p>
+            Facebook and Instagram advertising,
+            audience targeting and campaign management
+            to generate leads and sales.
+        </p>
+    </div>
 
-<h2>Hire Me</h2>
+    <div class="card">
+        <div class="icon">📱</div>
+        <h3>Digital Business Setup</h3>
+        <p>
+            Take your business online with professional
+            digital platforms and customer communication tools.
+        </p>
+    </div>
 
-<p>
-I'm available for freelance and remote opportunities worldwide.
-</p>
+    <div class="card">
+        <div class="icon">📲</div>
+        <h3>QR Code Integration</h3>
+        <p>
+            Make it easy for customers to access your
+            website, contact details, business information
+            and online services.
+        </p>
+    </div>
 
-<a class="button" href="mailto:contact@freelancerjay.store">
-Contact Me
-</a>
-
-<a class="button" href="Kehinde_Jelili_Adeyemi_CV.pdf" download>
-Download My CV
-</a>
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Digital Marketing Support</h3>
+        <p>
+            Improve your online visibility and connect
+            your business with potential customers.
+        </p>
+    </div>
 
 </div>
 
 </section>
 
+<section class="about" id="about">
+
+<h2 class="section-title">About Freelancer Jay</h2>
+
+<p>
+    Freelancer Jay provides practical digital solutions
+    for individuals, entrepreneurs, startups and established
+    businesses.
+
+    My focus is helping businesses build a professional
+    online identity, improve customer communication
+    and reach potential customers through digital platforms.
+
+    From website development to business email setup
+    and Meta advertising, I help bring your digital ideas
+    to life.
+</p>
+
+<br>
+
+<a href="#contact" class="btn">Work With Me</a>
+
+</section>
+
+<section class="portfolio" id="portfolio">
+
+<h2 class="section-title">My Portfolio</h2>
+
+<p class="section-subtitle">
+    Explore some of my digital work and projects.
+</p>
+
+<div class="services">
+
+    <div class="project">
+        <h3>Website Development</h3>
+        <p>
+            Professional website projects and digital platforms.
+        </p>
+        <br>
+        <a href="https://freelancerjay.store/trading/"
+           target="_blank" rel="noopener"
+           class="btn btn-outline">View Project</a>
+    </div>
+
+    <div class="project">
+        <h3>Digital Marketing</h3>
+        <p>
+            Meta advertising strategies and audience targeting
+            for business growth.
+        </p>
+    </div>
+
+    <div class="project">
+        <h3>Business Digital Setup</h3>
+        <p>
+            Custom-domain email and online business solutions.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+<section class="packages" id="pricing">
+
+<h2 class="section-title">Service Packages</h2>
+
+<p class="section-subtitle">
+    Flexible solutions for different business needs.
+    Prices are quoted according to project requirements.
+</p>
+
+<div class="services">
+
+    <div class="card package">
+        <h3>Starter Package</h3>
+
+        <ul>
+            <li>Business Email Setup</li>
+            <li>Digital Business Setup</li>
+            <li>QR Code Integration</li>
+        </ul>
+
+        <p class="currency">₦ / $ — Custom quotation</p>
+
+        <a href="https://wa.me/2349026848509?text=Hello%20Jay%2C%20I%20am%20interested%20in%20your%20Starter%20Package."
+           class="btn">Get Started</a>
+    </div>
+
+    <div class="card package">
+        <h3>Professional Package</h3>
+
+        <ul>
+            <li>Professional Website</li>
+            <li>Custom Domain Email</li>
+            <li>Mobile-Friendly Design</li>
+        </ul>
+
+        <p class="currency">₦ / $ — Custom quotation</p>
+
+        <a href="https://wa.me/2349026848509?text=Hello%20Jay%2C%20I%20am%20interested%20in%20your%20Professional%20Package."
+           class="btn">Get Started</a>
+    </div>
+
+    <div class="card package">
+        <h3>Business Growth Package</h3>
+
+        <ul>
+            <li>Website Development</li>
+            <li>Business Email Setup</li>
+            <li>Meta Ads Management</li>
+            <li>Digital Business Support</li>
+        </ul>
+
+        <p class="currency">₦ / $ — Custom quotation</p>
+
+        <a href="https://wa.me/2349026848509?text=Hello%20Jay%2C%20I%20am%20interested%20in%20your%20Business%20Growth%20Package."
+           class="btn">Get Started</a>
+    </div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">Let's Work Together</h2>
+
+<p>
+    Have a project in mind? Contact me today.
+</p>
+
+<p>Email: contact@freelancerjay.store</p>
+
+<p>WhatsApp: +234 902 684 8509</p>
+
+<div class="contact-box">
+
+    <form id="contactForm">
+
+        <label>Your Name</label>
+        <input type="text" id="name" required
+               placeholder="Enter your name">
+
+        <label>Your Email</label>
+        <input type="email" id="email" required
+               placeholder="Enter your email">
+
+        <label>Service Required</label>
+
+        <select id="service" required>
+            <option value="">Select a service</option>
+            <option>Website Development</option>
+            <option>Business Email Setup</option>
+            <option>Meta Ads Management</option>
+            <option>Digital Business Setup</option>
+            <option>QR Code Integration</option>
+            <option>Other Services</option>
+        </select>
+
+        <label>Tell Me About Your Project</label>
+
+        <textarea id="message" required
+                  placeholder="Describe what you need..."></textarea>
+
+        <button type="submit" class="btn">
+            Send Project Enquiry
+        </button>
+
+    </form>
+
+</div>
+
+<br>
+
+<a href="mailto:contact@freelancerjay.store"
+   class="btn btn-outline">Email Freelancer Jay</a>
+
+</section>
+
 <footer>
-© 2026 Kehinde Jelili Adeyemi | Freelancer Jay
+
+<p>© 2026 Freelancer Jay. All Rights Reserved.</p>
+
+<p>Website Development | Business Email | Meta Ads | Digital Solutions</p>
+
+<p>
+    <a href="mailto:contact@freelancerjay.store">
+    contact@freelancerjay.store
+    </a>
+</p>
+
+<p>
+    <a href="https://wa.me/2349026848509">
+    WhatsApp Freelancer Jay
+    </a>
+</p>
+
+
 </footer>
+
+<svg width="34" height="34" viewBox="0 0 24 24"
+     fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.25-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.95a11.88 11.88 0 0 0-3.51-8.41ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87a9.81 9.81 0 0 1 6.99 2.9 9.81 9.81 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.9 9.88Zm5.42-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+</svg>
+
+</a>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("New Project Enquiry - " + service);
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nService: " + service +
+        "\nProject Details: " + message
+    );
+
+    window.location.href =
+        "mailto:contact@freelancerjay.store?subject=" +
+        subject + "&body=" + body;
+
+});
+</script>
 
 </body>
 </html>
+:::
