@@ -1,365 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b22">
-  <meta name="description" content="Freelancer Jay helps businesses grow with professional website design, business email setup, digital business cards, Meta Ads, lead generation and virtual assistance.">
-  <meta property="og:title" content="Freelancer Jay | Digital Solutions That Move Business Forward">
-  <meta property="og:description" content="Websites, business email, digital business cards and targeted Meta advertising for growing businesses.">
-  <title>Freelancer Jay | Websites, Business Email & Digital Marketing</title>
-  <style>
-    :root {
-      --green: #102b22;
-      --green-2: #194333;
-      --gold: #d8b56d;
-      --cream: #f7f5ef;
-      --ink: #17231e;
-      --muted: #66736c;
-      --white: #fff;
-      --line: rgba(16,43,34,.12);
-      --shadow: 0 18px 50px rgba(16,43,34,.10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar { background: #0b211a; color: #e8eee9; font-size: 13px; padding: 9px 0; }
-    .topbar .container { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    header { position: sticky; top: 0; z-index: 50; background: rgba(247,245,239,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:850; letter-spacing:-.04em; font-size:21px; }
-    .brand-mark { width:39px; height:39px; display:grid; place-items:center; color:var(--green); background:var(--gold); border-radius:12px; font-weight:900; }
-    .navlinks { display:flex; align-items:center; gap:25px; font-size:14px; font-weight:650; color:#46544c; }
-    .navlinks a:hover { color:var(--green-2); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 19px; border-radius:999px; font-weight:750; font-size:14px; border:1px solid transparent; transition:.2s ease; cursor:pointer; }
-    .btn:hover { transform:translateY(-2px); }
-    .btn-primary { color:white; background:var(--green); box-shadow:0 9px 22px rgba(16,43,34,.16); }
-    .btn-outline { border-color:rgba(255,255,255,.35); color:white; background:rgba(255,255,255,.05); }
-    .btn-light { background:white; color:var(--green); border-color:var(--line); }
-    .menu-toggle { display:none; border:0; background:transparent; font-size:26px; color:var(--green); }
-    .hero { background: radial-gradient(circle at 80% 20%, rgba(216,181,109,.18), transparent 28%), linear-gradient(135deg,#102b22,#173d30 70%,#204b3a); color:white; padding:88px 0 82px; overflow:hidden; }
-    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:55px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--gold); font-weight:800; font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
-    .eyebrow:before { content:""; width:25px; height:1px; background:var(--gold); }
-    h1 { font-size:clamp(42px,6vw,70px); line-height:1.04; letter-spacing:-.055em; margin:20px 0; max-width:720px; }
-    .hero p { color:#d4dfd8; font-size:17px; max-width:570px; margin:0 0 28px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
-    .hero-note { margin-top:24px; color:#c1d0c7; font-size:13px; }
-    .hero-visual { position:relative; min-height:410px; display:grid; place-items:center; }
-    .visual-card { width:min(100%,430px); background:#f7f5ef; color:var(--ink); padding:28px; border-radius:26px; box-shadow:0 30px 90px rgba(0,0,0,.28); transform:rotate(2deg); }
-    .visual-top { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
-    .visual-title { font-size:29px; line-height:1.1; letter-spacing:-.04em; margin:28px 0 10px; font-weight:850; }
-    .visual-sub { color:var(--muted); font-size:13px; }
-    .visual-bars { display:grid; gap:11px; margin:25px 0; }
-    .visual-bar { height:10px; border-radius:20px; background:#e2e6df; overflow:hidden; }
-    .visual-bar span { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,var(--green-2),var(--gold)); }
-    .visual-bottom { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:18px; font-size:12px; color:var(--muted); }
-    .float-tag { position:absolute; background:white; color:var(--green); border-radius:14px; padding:13px 16px; font-size:13px; font-weight:800; box-shadow:var(--shadow); }
-    .tag-one { top:30px; right:-5px; } .tag-two { bottom:25px; left:-12px; }
-    section { padding:82px 0; }
-    .section-head { max-width:690px; margin-bottom:38px; }
-    .section-kicker { color:#9a793d; font-size:12px; font-weight:850; text-transform:uppercase; letter-spacing:.14em; }
-    h2 { font-size:clamp(30px,4vw,46px); line-height:1.12; letter-spacing:-.045em; margin:12px 0 14px; color:var(--green); }
-    .section-head p { color:var(--muted); margin:0; font-size:16px; }
-    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-    .service { background:white; border:1px solid var(--line); border-radius:19px; padding:24px; min-height:245px; box-shadow:0 8px 25px rgba(16,43,34,.035); transition:.2s; }
-    .service:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
-    .service-icon { width:48px; height:48px; display:grid; place-items:center; background:#edf2ed; color:var(--green-2); border-radius:14px; font-size:23px; }
-    .service h3 { margin:20px 0 8px; color:var(--green); font-size:18px; letter-spacing:-.02em; }
-    .service p { color:var(--muted); font-size:14px; margin:0; }
-    .priority { background:#fff; }
-    .priority-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:55px; align-items:center; }
-    .priority-panel { background:var(--green); color:white; padding:34px; border-radius:24px; box-shadow:var(--shadow); }
-    .priority-panel h3 { font-size:27px; line-height:1.15; letter-spacing:-.035em; margin:0 0 12px; }
-    .priority-panel p { color:#cfdbd3; margin:0 0 20px; }
-    .priority-list { display:grid; gap:16px; }
-    .priority-item { display:flex; gap:15px; align-items:flex-start; padding:15px 0; border-bottom:1px solid var(--line); }
-    .priority-item:last-child { border:0; }
-    .check { flex:0 0 29px; height:29px; border-radius:50%; display:grid; place-items:center; background:#eaf0e9; color:var(--green); font-weight:900; }
-    .priority-item strong { display:block; color:var(--green); margin-bottom:3px; }
-    .priority-item span { color:var(--muted); font-size:14px; }
-    .process { background:#edf1eb; }
-    .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .step { padding:25px; background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:18px; }
-    .step-no { color:#a17d3e; font-weight:900; font-size:13px; letter-spacing:.12em; }
-    .step h3 { color:var(--green); margin:10px 0 7px; }
-    .step p { color:var(--muted); margin:0; font-size:14px; }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
-    .about-box { background:linear-gradient(145deg,#dce6dc,#f8f6ef); border-radius:24px; padding:36px; min-height:300px; display:flex; flex-direction:column; justify-content:space-between; }
-    .about-box .big { color:var(--green); font-size:clamp(32px,4vw,48px); font-weight:900; letter-spacing:-.055em; line-height:1.05; max-width:390px; }
-    .about-box small { color:#617066; }
-    .about-copy p { color:var(--muted); }
-    .product { background:#102b22; color:white; }
-    .product-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:50px; }
-    .product h2 { color:white; }
-    .product p { color:#cfdbd3; }
-    .product-card { background:#f8f6ef; color:var(--green); padding:30px; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.2); }
-    .product-card .label { color:#9a793d; font-size:11px; letter-spacing:.13em; font-weight:900; text-transform:uppercase; }
-    .product-card h3 { font-size:25px; line-height:1.15; margin:12px 0; }
-    .product-card ul { padding-left:19px; color:#59675e; font-size:14px; }
-    .contact { background:#f7f5ef; }
-    .contact-box { background:white; border:1px solid var(--line); border-radius:26px; padding:38px; display:grid; grid-template-columns:1fr 1fr; gap:35px; box-shadow:var(--shadow); }
-    .contact-box h2 { margin-top:0; }
-    .contact-details { display:grid; gap:14px; align-content:center; }
-    .contact-row { display:flex; gap:13px; align-items:center; padding:15px; border-radius:14px; background:#f4f6f2; }
-    .contact-row b { display:block; color:var(--green); font-size:14px; }
-    .contact-row span { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
-    footer { background:#0b211a; color:#c8d4cc; padding:30px 0; font-size:13px; }
-    footer .container { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-    .whatsapp-float { position:fixed; right:22px; bottom:22px; z-index:100; display:flex; align-items:center; gap:10px; background:#20bd5a; color:white; padding:13px 18px; border-radius:999px; font-weight:800; box-shadow:0 12px 30px rgba(0,0,0,.22); }
-    .whatsapp-float:hover { background:#159b47; transform:translateY(-3px); }
-    @media (max-width:900px) {
-      .hero-grid,.priority-grid,.about-grid,.product-grid { grid-template-columns:1fr; }
-      .hero { padding:65px 0; }
-      .hero-visual { min-height:350px; }
-      .services-grid { grid-template-columns:repeat(2,1fr); }
-      .navlinks { gap:14px; }
-    }
-    @media (max-width:650px) {
-      .container { width:min(100% - 30px,1120px); }
-      nav { min-height:68px; }
-      .menu-toggle { display:block; }
-      .navlinks { display:none; position:absolute; top:68px; left:0; right:0; background:var(--cream); padding:18px 22px 24px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
-      .navlinks.open { display:flex; }
-      .nav-cta { display:none; }
-      section { padding:62px 0; }
-      .hero { padding:58px 0 48px; }
-      h1 { font-size:44px; }
-      .hero p { font-size:15px; }
-      .hero-visual { min-height:310px; }
-      .visual-card { padding:22px; }
-      .tag-one { right:0; top:7px; } .tag-two { left:0; bottom:5px; }
-      .services-grid,.process-grid,.contact-box { grid-template-columns:1fr; }
-      .service { min-height:0; }
-      .priority-panel,.contact-box { padding:25px; }
-      .whatsapp-float { right:14px; bottom:14px; padding:12px 15px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <div class="container">
-      <span>Digital solutions for ambitious businesses</span>
-      <span>Serving clients in Nigeria and worldwide</span>
-    </div>
-  </div>
-  <header>
-    <nav class="container">
-      <a class="brand" href="#home" aria-label="Freelancer Jay home"><span class="brand-mark">FJ</span><span>FREELANCER JAY</span></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#services" onclick="closeMenu()">Services</a>
-        <a href="#why-us" onclick="closeMenu()">Why Freelancer Jay</a>
-        <a href="#about" onclick="closeMenu()">About</a>
-        <a href="#contact" onclick="closeMenu()">Contact</a>
-      </div>
-      <a class="btn btn-primary nav-cta" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%27d%20like%20to%20discuss%20a%20project.">Let's Talk ↗</a>
-    </nav>
-  </header>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#102b22"><meta name="description" content="Freelancer Jay helps businesses grow with professional websites, business email, digital business cards, Meta Ads, lead generation and virtual assistance."><meta property="og:title" content="Freelancer Jay | Digital Solutions That Move Business Forward"><meta property="og:description" content="Freelancer Jay helps businesses grow with professional websites, business email, digital business cards, Meta Ads, lead generation and virtual assistance."><title>Freelancer Jay | Digital Solutions That Move Business Forward</title><style>
+:root{--green:#102b22;--green2:#194333;--gold:#d8b56d;--cream:#f7f5ef;--ink:#17231e;--muted:#66736c;--line:rgba(16,43,34,.13);--shadow:0 18px 50px rgba(16,43,34,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+.topbar{background:#0b211a;color:#e8eee9;font-size:12px;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;font-size:19px}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--gold);color:var(--green);border-radius:12px}
+.navlinks{display:flex;gap:23px;align-items:center;font-size:14px;font-weight:700;color:#46544c}.navlinks a:hover,.navlinks a.active{color:#9a793d}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid transparent;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--green);color:#fff;box-shadow:0 9px 22px rgba(16,43,34,.16)}.gold{background:var(--gold);color:var(--green)}.light{background:#fff;color:var(--green);border-color:var(--line)}.outline{border-color:rgba(255,255,255,.4);color:white}.menu-toggle{display:none;border:0;background:none;font-size:27px;color:var(--green)}
+.hero{background:radial-gradient(circle at 80% 20%,rgba(216,181,109,.18),transparent 28%),linear-gradient(135deg,#102b22,#173d30 70%,#204b3a);color:white;padding:82px 0}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px}.eyebrow,.kicker{display:inline-block;color:var(--gold);font-weight:850;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:23px;height:1px;background:var(--gold);vertical-align:middle;margin-right:9px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:18px 0;max-width:720px}h2{font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-.045em;color:var(--green);margin:10px 0 14px}h3{line-height:1.2}.hero p{color:#d4dfd8;font-size:17px;max-width:580px;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:20px;color:#c1d0c7;font-size:13px}
+.hero-card{background:var(--cream);color:var(--green);padding:29px;border-radius:25px;box-shadow:0 30px 90px #0005;transform:rotate(1.5deg);max-width:440px;margin:auto}.hero-card small{color:var(--muted);font-weight:700}.hero-card strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.04em;margin:28px 0 10px}.hero-card p{font-size:13px;color:var(--muted)}.meter{height:9px;border-radius:20px;background:#e2e6df;margin:12px 0;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:20px}.hero-card-foot{border-top:1px solid var(--line);padding-top:15px;margin-top:22px;font-size:11px;font-weight:800}
+section{padding:76px 0}.section-head{max-width:700px;margin-bottom:34px}.section-head p,.muted{color:var(--muted)}.section-head p{margin:0}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service,.step,.price-card,.faq-item{background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px;box-shadow:0 8px 25px rgba(16,43,34,.035)}.service{min-height:225px;transition:.2s}.service:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.service-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:#edf2ed;color:var(--green2);font-size:22px}.service h3{font-size:17px;color:var(--green);margin:17px 0 7px}.service p,.step p,.price-card p{font-size:14px;color:var(--muted);margin:0}
+.band{background:#fff}.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:45px;align-items:center}.dark-panel{background:var(--green);color:#fff;border-radius:23px;padding:32px}.dark-panel h2,.dark-panel h3{color:#fff}.dark-panel p{color:#cfdbd3}.checks{display:grid;gap:14px}.check{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.tick{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:var(--green);font-weight:900}.check strong{display:block;color:var(--green)}.check span{font-size:14px;color:var(--muted)}
+.process{background:#edf1eb}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.step-no{font-size:12px;font-weight:900;letter-spacing:.12em;color:#9a793d}.step h3{color:var(--green);margin:10px 0 6px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-box{background:linear-gradient(145deg,#dce6dc,#f8f6ef);border-radius:23px;padding:34px;min-height:285px;display:flex;flex-direction:column;justify-content:space-between}.about-box strong{font-size:clamp(32px,4vw,47px);line-height:1.05;letter-spacing:-.05em;color:var(--green)}
+.product{background:var(--green);color:white}.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.product h2{color:white}.product p{color:#cfdbd3}.product-card{background:var(--cream);color:var(--green);padding:28px;border-radius:21px}.product-card ul{color:var(--muted);font-size:14px;padding-left:20px}.product-card .kicker{color:#9a793d}
+.contact-box{background:white;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:var(--shadow)}.contact-details{display:grid;gap:12px;align-content:center}.contact-row{display:flex;gap:12px;align-items:center;padding:14px;border-radius:13px;background:#f4f6f2}.contact-row b{display:block;color:var(--green);font-size:14px}.contact-row span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.page-hero{background:linear-gradient(135deg,#102b22,#204b3a);color:white;padding:62px 0}.page-hero h1{font-size:clamp(37px,5vw,56px);max-width:850px}.page-hero p{color:#d4dfd8;max-width:720px}
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.price-card h3{color:var(--green);margin:0 0 8px}.price-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a793d;font-weight:900}.price-card ul{padding-left:19px;color:var(--muted);font-size:14px}.quote{display:inline-block;margin-top:14px;color:var(--green);font-weight:900;background:#edf2ed;padding:8px 12px;border-radius:9px;font-size:13px}.notice{background:#fff8e9;border:1px solid #ead8ac;border-radius:16px;padding:19px;color:#5f4b25}.cost-table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.cost-table th,.cost-table td{text-align:left;padding:15px;border-bottom:1px solid var(--line);vertical-align:top}.cost-table th{background:#edf2ed;color:var(--green);font-size:13px}.cost-table td{font-size:14px;color:var(--muted)}.faq-list{display:grid;gap:12px}.faq-item h3{margin:0 0 6px;color:var(--green);font-size:16px}.faq-item p{margin:0;color:var(--muted);font-size:14px}
+footer{background:#0b211a;color:#c8d4cc;padding:28px 0;font-size:13px}footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.whatsapp{position:fixed;right:19px;bottom:19px;z-index:100;background:#20bd5a;color:white;padding:13px 17px;border-radius:999px;font-weight:850;box-shadow:0 12px 30px #0003}.whatsapp:hover{background:#159b47}
+@media(max-width:900px){.hero-grid,.split,.about-grid,.product-grid{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.hero{padding:62px 0}.hero-card{width:100%}}
+@media(max-width:650px){.container{width:calc(100% - 30px)}nav{min-height:66px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--cream);padding:18px 22px 23px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-cta{display:none}section{padding:58px 0}.hero{padding:52px 0}.hero p{font-size:15px}.grid4,.grid3,.price-grid,.contact-box{grid-template-columns:1fr}.service{min-height:0}.contact-box,.dark-panel{padding:24px}.cost-table th,.cost-table td{padding:10px;font-size:12px}.whatsapp{right:12px;bottom:12px;padding:12px 14px}}
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Websites · Branding · Digital Growth</span>
-          <h1>Your business deserves a powerful digital presence.</h1>
-          <p>We help businesses look professional, connect with customers and grow online through modern websites, business email, digital business cards and targeted Meta advertising.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" style="background:var(--gold);color:#17231e" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20want%20to%20start%20a%20project.">Start a Project ↗</a>
-            <a class="btn btn-outline" href="#services">Explore Services ↓</a>
-          </div>
-          <div class="hero-note">Practical digital solutions. Clear communication. Business-focused delivery.</div>
-        </div>
-        <div class="hero-visual" aria-label="Digital business growth illustration">
-          <div class="float-tag tag-one">✦ Built for growth</div>
-          <div class="visual-card">
-            <div class="visual-top"><strong>FREELANCER JAY</strong><span>YOUR DIGITAL PARTNER</span></div>
-            <div class="visual-title">Make your next move online.</div>
-            <div class="visual-sub">A stronger brand starts with the right digital foundation.</div>
-            <div class="visual-bars">
-              <div class="visual-bar"><span style="width:92%"></span></div>
-              <div class="visual-bar"><span style="width:76%"></span></div>
-              <div class="visual-bar"><span style="width:84%"></span></div>
-            </div>
-            <div class="visual-bottom"><strong>DESIGN · CONNECT · GROW</strong><span>FJ / 01</span></div>
-          </div>
-          <div class="float-tag tag-two">✓ One partner. Multiple solutions.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">What we do</span>
-          <h2>Digital services that put your business in a stronger position.</h2>
-          <p>From your first website to customer acquisition, get practical support for the essential parts of your online business.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service">
-            <div class="service-icon">⌘</div>
-            <h3>Website Design & Development</h3>
-            <p>Professional business websites, landing pages, portfolios and tourism websites designed to build trust and turn visitors into enquiries.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">✉</div>
-            <h3>Business Email Setup</h3>
-            <p>Professional domain-based email, mailbox setup and DNS configuration to help your business communicate with credibility.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">▣</div>
-            <h3>Digital Business Cards</h3>
-            <p>Smart, shareable digital business cards with contact links and an optional QR code for quick sharing and networking.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">◎</div>
-            <h3>Meta Ads & Audience Targeting</h3>
-            <p>Facebook and Instagram campaign setup, audience research, creative direction and optimisation focused on reaching relevant customers.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">↗</div>
-            <h3>Lead Generation</h3>
-            <p>Support to identify potential customers, organise prospects and create a clearer path from attention to enquiry.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">▤</div>
-            <h3>Virtual Assistance</h3>
-            <p>Reliable administrative support, internet research, data entry, email management and day-to-day business assistance.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">◉</div>
-            <h3>WordPress Management</h3>
-            <p>Website updates, content changes and routine WordPress support to keep your online presence organised.</p>
-          </article>
-          <article class="service">
-            <div class="service-icon">⌁</div>
-            <h3>Domain & DNS Configuration</h3>
-            <p>Help connecting domains, configuring DNS records and setting up the foundations for your website and business email.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="priority" id="why-us">
-      <div class="container priority-grid">
-        <div class="priority-panel">
-          <span class="eyebrow">Your business comes first</span>
-          <h3>Not just a service provider. A practical digital partner.</h3>
-          <p>Whether you're starting out or improving an existing business, we focus on solutions that make it easier for customers to find you, trust you and contact you.</p>
-          <a class="btn btn-light" href="https://wa.me/2349026848509?text=Hello%2C%20I%20need%20help%20with%20my%20business%20online.">Discuss Your Business ↗</a>
-        </div>
-        <div class="priority-list">
-          <div class="priority-item"><div class="check">✓</div><div><strong>Website development comes first</strong><span>We prioritise building a professional online home for your brand and services.</span></div></div>
-          <div class="priority-item"><div class="check">✓</div><div><strong>Professional business identity</strong><span>Set up a domain email and a digital business card that makes sharing your details easy.</span></div></div>
-          <div class="priority-item"><div class="check">✓</div><div><strong>Advertising with a clear audience</strong><span>Plan Meta campaigns around your offer, location, customer profile and campaign objective—not random interests.</span></div></div>
-          <div class="priority-item"><div class="check">✓</div><div><strong>Support beyond launch</strong><span>Get help with updates, lead generation, customer support and ongoing digital tasks.</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="process">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">How it works</span>
-          <h2>A straightforward process from idea to launch.</h2>
-          <p>Clear steps help us understand what you need and agree on the right scope before work begins.</p>
-        </div>
-        <div class="process-grid">
-          <article class="step"><span class="step-no">STEP 01</span><h3>Tell us about your goal</h3><p>Share your business, audience, preferred features and what success should look like.</p></article>
-          <article class="step"><span class="step-no">STEP 02</span><h3>Get a clear proposal</h3><p>We'll discuss the scope, timeline, required materials and pricing before starting.</p></article>
-          <article class="step"><span class="step-no">STEP 03</span><h3>Build, review and launch</h3><p>We work through the agreed deliverables, review the result and help you move forward.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container about-grid">
-        <div class="about-box">
-          <span class="section-kicker">About Freelancer Jay</span>
-          <div class="big">Smart digital support for businesses ready to move forward.</div>
-          <small>Web presence · Business setup · Digital marketing · Remote support</small>
-        </div>
-        <div class="about-copy">
-          <span class="section-kicker">A little about us</span>
-          <h2>We make digital work simpler for business owners.</h2>
-          <p>Freelancer Jay provides digital and administrative solutions for entrepreneurs, small businesses and growing brands. Our work brings together website development, business email setup, digital identity, online advertising and virtual assistance.</p>
-          <p>Based in Nigeria and available for projects locally and internationally, we aim to make every digital step clear, useful and aligned with your business goals.</p>
-          <a class="btn btn-primary" href="mailto:contact@freelancerjay.store?subject=Freelancer%20Jay%20Enquiry">Email Freelancer Jay ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="product" id="digital-product">
-      <div class="container product-grid">
-        <div>
-          <span class="eyebrow">Learn with Freelancer Jay</span>
-          <h2>Want to understand Meta Ads before you spend?</h2>
-          <p>Explore the Meta Ads Starter Kit, a beginner-friendly guide covering campaign objectives, audience targeting, budgeting, ad creative and performance basics.</p>
-          <a class="btn btn-light" href="https://adeyemialao.gumroad.com/l/wnateg" target="_blank" rel="noopener">Explore the Starter Kit ↗</a>
-        </div>
-        <div class="product-card">
-          <span class="label">Digital learning resource</span>
-          <h3>Meta Ads Starter Kit</h3>
-          <p style="color:#66736c">A practical starting point for small business owners, freelancers and creators learning Facebook and Instagram advertising.</p>
-          <ul>
-            <li>Campaign objectives explained</li>
-            <li>Audience targeting fundamentals</li>
-            <li>Budget and campaign planning</li>
-            <li>Ad copy and creative guidance</li>
-            <li>Performance and optimisation basics</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <span class="section-kicker">Let's work together</span>
-            <h2>Have a project in mind?</h2>
-            <p style="color:var(--muted)">Tell us what you're building. Whether you need a website, professional email, digital business card or a better advertising strategy, let's discuss the next step.</p>
-            <a class="btn btn-primary" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20have%20a%20project%20enquiry.">Chat on WhatsApp ↗</a>
-          </div>
-          <div class="contact-details">
-            <a class="contact-row" href="mailto:contact@freelancerjay.store"><span>✉</span><div><b>Business email</b><span>contact@freelancerjay.store</span></div></a>
-            <a class="contact-row" href="https://wa.me/2349026848509"><span>◉</span><div><b>WhatsApp</b><span>+234 902 684 8509</span></div></a>
-            <div class="contact-row"><span>◎</span><div><b>Availability</b><span>Nigeria and worldwide remote projects</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <span>© <span id="year"></span> Freelancer Jay. All rights reserved.</span>
-      <span>Website · Business Identity · Digital Growth</span>
-    </div>
-  </footer>
-
-  <a class="whatsapp-float" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20visited%20your%20website." target="_blank" rel="noopener" aria-label="Chat with Freelancer Jay on WhatsApp">
-    <span aria-hidden="true">◉</span><span>Chat on WhatsApp</span>
-  </a>
-
-  <script>
-    function toggleMenu() {
-      const menu = document.getElementById('navlinks');
-      const button = document.querySelector('.menu-toggle');
-      const open = menu.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? '×' : '☰';
-    }
-    function closeMenu() {
-      const menu = document.getElementById('navlinks');
-      const button = document.querySelector('.menu-toggle');
-      menu.classList.remove('open');
-      button.setAttribute('aria-expanded', 'false');
-      button.textContent = '☰';
-    }
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+.office-visual{position:relative;max-width:500px;margin:auto;border-radius:25px;overflow:hidden;box-shadow:0 30px 90px #0005;min-height:350px;background:#173d30}
+.office-visual img{display:block;width:100%;height:410px;object-fit:cover}
+.office-caption{position:absolute;inset:auto 0 0;padding:58px 25px 24px;color:#fff;background:linear-gradient(transparent,rgba(5,22,16,.88))}
+.office-caption small{display:block;color:#e6c985;font-size:10px;letter-spacing:.13em;font-weight:850}
+.office-caption strong{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:9px 0 12px}
+.office-caption span{font-size:10px;font-weight:850;letter-spacing:.15em;color:#f4e8cb}
+@media(max-width:760px){.office-visual{min-height:290px}.office-visual img{height:310px}}
+</style></head><body>
+<div class="topbar"><div class="container"><span>Digital solutions for ambitious businesses</span><span>Serving clients in Nigeria and worldwide</span></div></div>
+<header><nav class="container">
+<a class="brand" href="index.html"><span class="brand-mark">FJ</span><span>FREELANCER JAY</span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+<div class="navlinks" id="navlinks">
+<a class="active" href="index.html">Home</a>
+<a class="" href="services.html">Services & Pricing</a>
+<a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+</div>
+<a class="btn primary nav-cta" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%27d%20like%20to%20discuss%20a%20project.">Let's Talk ↗</a>
+</nav></header><main>
+<section class="hero" id="home"><div class="container hero-grid"><div>
+<span class="eyebrow">Websites · Branding · Digital Growth</span>
+<h1>Your business deserves a powerful digital presence.</h1>
+<p>We help businesses look professional, connect with customers and grow online through modern websites, business email, digital business cards and targeted Meta advertising.</p>
+<div class="actions"><a class="btn gold" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20want%20to%20start%20a%20project.">Start a Project ↗</a><a class="btn outline" href="services.html">Explore Services & Pricing →</a></div>
+<div class="hero-note">Practical digital solutions. Clear communication. Business-focused delivery.</div></div>
+<div class="office-visual">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Bright, modern professional office workspace" fetchpriority="high">
+<div class="office-caption"><small>FREELANCER JAY · YOUR DIGITAL PARTNER</small><strong>Professional ideas. Powerful digital presence.</strong><span>DESIGN · CONNECT · GROW</span></div>
+</div></div></section>
+<section id="services"><div class="container"><div class="section-head"><span class="kicker">What we do</span><h2>Digital services that put your business in a stronger position.</h2><p>From your first website to customer acquisition, get practical support for the essential parts of your online business.</p></div>
+<div class="grid4">
+<article class="service"><div class="service-icon">⌘</div><h3>Website Design & Development</h3><p>Business websites, landing pages, portfolios and tourism websites designed to build trust and generate enquiries.</p></article>
+<article class="service"><div class="service-icon">✉</div><h3>Business Email Setup</h3><p>Professional domain-based email, mailbox setup and DNS configuration for credible business communication.</p></article>
+<article class="service"><div class="service-icon">▣</div><h3>Digital Business Cards</h3><p>Smart, shareable digital cards with contact links and an optional QR code.</p></article>
+<article class="service"><div class="service-icon">◎</div><h3>Meta Ads</h3><p>Facebook and Instagram campaign setup, audience research, creative direction and optimisation.</p></article>
+<article class="service"><div class="service-icon">↗</div><h3>Lead Generation</h3><p>Organise prospects and create a clearer path from attention to customer enquiry.</p></article>
+<article class="service"><div class="service-icon">▤</div><h3>Virtual Assistance</h3><p>Research, data entry, email management and day-to-day administrative support.</p></article>
+<article class="service"><div class="service-icon">◉</div><h3>WordPress Management</h3><p>Website updates, content changes and routine WordPress support.</p></article>
+<article class="service"><div class="service-icon">⌁</div><h3>Domain & DNS Support</h3><p>Domain connection, DNS records and setup for websites and business email.</p></article>
+</div><p style="margin-top:27px"><a class="btn primary" href="services.html">View all services and pricing details ↗</a></p></div></section>
+<section class="band" id="why-us"><div class="container split"><div class="dark-panel"><span class="eyebrow">Your business comes first</span><h2>Not just a service provider. A practical digital partner.</h2><p>Whether you're starting out or improving an existing business, we focus on solutions that make it easier for customers to find you, trust you and contact you.</p><a class="btn light" href="https://wa.me/2349026848509?text=Hello%2C%20I%20need%20help%20with%20my%20business%20online.">Discuss Your Business ↗</a></div>
+<div class="checks"><div class="check"><div class="tick">✓</div><div><strong>Website development comes first</strong><span>Build a professional online home for your brand and services.</span></div></div><div class="check"><div class="tick">✓</div><div><strong>Professional business identity</strong><span>Set up a domain email and a digital business card that makes sharing details easy.</span></div></div><div class="check"><div class="tick">✓</div><div><strong>Advertising with a clear audience</strong><span>Plan campaigns around your offer, location, customer profile and objective.</span></div></div><div class="check"><div class="tick">✓</div><div><strong>Support beyond launch</strong><span>Get help with updates, lead generation and ongoing digital tasks.</span></div></div></div></div></section>
+<section class="process"><div class="container"><div class="section-head"><span class="kicker">How it works</span><h2>A straightforward process from idea to launch.</h2><p>We agree on the scope, timeline and cost before work begins.</p></div><div class="grid3"><article class="step"><span class="step-no">STEP 01</span><h3>Tell us about your goal</h3><p>Share your business, audience, preferred features and what success should look like.</p></article><article class="step"><span class="step-no">STEP 02</span><h3>Get a clear proposal</h3><p>We'll discuss scope, timeline, required materials and pricing before starting.</p></article><article class="step"><span class="step-no">STEP 03</span><h3>Build, review and launch</h3><p>We complete the agreed deliverables, review the result and help you move forward.</p></article></div></div></section>
+<section id="about"><div class="container about-grid"><div class="about-box"><span class="kicker">About Freelancer Jay</span><strong>Smart digital support for businesses ready to move forward.</strong><small>Web presence · Business setup · Digital marketing · Remote support</small></div><div><span class="kicker">A little about us</span><h2>We make digital work simpler for business owners.</h2><p class="muted">Freelancer Jay provides digital and administrative solutions for entrepreneurs, small businesses and growing brands. Our work brings together website development, business email setup, digital identity, online advertising and virtual assistance.</p><p class="muted">Based in Nigeria and available for projects locally and internationally, we aim to make every digital step clear, useful and aligned with your business goals.</p><a class="btn primary" href="mailto:contact@freelancerjay.store?subject=Freelancer%20Jay%20Enquiry">Email Freelancer Jay ↗</a></div></div></section>
+<section class="product"><div class="container product-grid"><div><span class="eyebrow">Learn with Freelancer Jay</span><h2>Want to understand Meta Ads before you spend?</h2><p>Explore the Meta Ads Starter Kit, a beginner-friendly guide covering campaign objectives, audience targeting, budgeting, ad creative and performance basics.</p><a class="btn light" href="https://adeyemialao.gumroad.com/l/wnateg" target="_blank" rel="noopener">Explore the Starter Kit ↗</a></div><div class="product-card"><span class="kicker">Digital learning resource</span><h3>Meta Ads Starter Kit</h3><p>A practical starting point for small business owners, freelancers and creators learning Facebook and Instagram advertising.</p><ul><li>Campaign objectives explained</li><li>Audience targeting fundamentals</li><li>Budget and campaign planning</li><li>Ad copy and creative guidance</li><li>Performance and optimisation basics</li></ul></div></div></section>
+<section id="contact"><div class="container"><div class="contact-box"><div><span class="kicker">Let's work together</span><h2>Have a project in mind?</h2><p class="muted">Tell us what you're building. Whether you need a website, professional email, digital business card or advertising strategy, let's discuss the next step.</p><a class="btn primary" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20have%20a%20project%20enquiry.">Chat on WhatsApp ↗</a></div><div class="contact-details"><a class="contact-row" href="mailto:contact@freelancerjay.store"><span>✉</span><div><b>Business email</b><span>contact@freelancerjay.store</span></div></a><a class="contact-row" href="mailto:adeyemialao10@gmail.com"><span>✉</span><div><b>Alternative email</b><span>adeyemialao10@gmail.com</span></div></a><a class="contact-row" href="https://wa.me/2349026848509"><span>◉</span><div><b>WhatsApp</b><span>+234 902 684 8509</span></div></a><div class="contact-row"><span>◎</span><div><b>Availability</b><span>Nigeria and worldwide remote projects</span></div></div></div></div></div></section>
+</main>
+<footer><div class="container"><span>© <span id="year"></span> Freelancer Jay. All rights reserved.</span><span>Website · Business Identity · Digital Growth</span></div></footer>
+<a class="whatsapp" href="https://wa.me/2349026848509?text=Hello%20Freelancer%20Jay%2C%20I%20visited%20your%20website." target="_blank" rel="noopener" aria-label="Chat with Freelancer Jay on WhatsApp">◉ Chat on WhatsApp</a>
+<script>
+function toggleMenu(){const m=document.getElementById('navlinks'),b=document.querySelector('.menu-toggle');const o=m.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰'}
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navlinks').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');document.querySelector('.menu-toggle').textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
